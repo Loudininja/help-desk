@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Help desk</title>
+    <meta
+      name="description"
+      content="Help desk with a ticket queue, conversation, service deadlines and history."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#3b1636" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b1636'/%3E%3Cpath d='M7 9h18v12H15l-5 4v-4H7z' fill='%23ffb4d2'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <div class="toolbar">
+      <h1>Help desk</h1>
+      <input
+        class="field"
+        id="search"
+        type="search"
+        placeholder="Search subject, person or number"
+        aria-label="Search tickets"
+      />
+      <button class="button" id="new-ticket">New ticket</button>
+    </div>
+    <div class="workspace">
+      <section class="queue" aria-label="Ticket queue">
+        <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+        <ul class="ticket-list" id="tickets"></ul>
+      </section>
+      <section class="conversation" aria-label="Conversation">
+        <header>
+          <button class="back" id="back">← Tickets</button>
+          <h2 id="subject" tabindex="-1"></h2>
+          <p id="summary"></p>
+        </header>
+        <div
+          class="messages"
+          id="messages"
+          aria-live="polite"
+          tabindex="0"
+          aria-label="Messages"
+        ></div>
+        <p class="typing" id="typing" role="status"></p>
+        <form class="reply" id="reply">
+          <textarea
+            id="reply-text"
+            rows="1"
+            placeholder="Write a reply"
+            aria-label="Reply"
+            required
+          ></textarea>
+          <button class="button">Reply</button>
+        </form>
+      </section>
+      <aside class="details" aria-label="Ticket details">
+        <label>Status<select class="field" id="status"></select></label>
+        <label>Assignee<select class="field" id="assignee"></select></label>
+        <label>Priority<select class="field" id="priority"></select></label>
+        <div class="deadline">
+          <p id="deadline-text"></p>
+          <progress id="deadline-bar" max="100" aria-label="Time used"></progress>
+          <small id="deadline-rule"></small>
+        </div>
+        <button class="button ghost" id="reset">Reset data</button>
+      </aside>
+    </div>
+    <dialog id="ticket-dialog">
+      <form id="ticket-form">
+        <h2>New ticket</h2>
+        <label>Subject<input class="field" name="subject" maxlength="80" required /></label>
+        <label
+          >What happened?<textarea
+            class="field"
+            name="description"
+            maxlength="600"
+            required
+          ></textarea>
+        </label>
+        <div class="field-row">
+          <label>Category<select class="field" name="category"></select></label>
+          <label>Priority<select class="field" name="priority"></select></label>
+        </div>
+        <div class="actions">
+          <button class="button">Create ticket</button>
+          <button class="button ghost" type="button" id="cancel">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
